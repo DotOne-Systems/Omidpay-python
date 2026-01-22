@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "omidpay"
+version = "0.1.0"
+description = "Modern Python client for OmidPay payment gateway"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [
+    { name = "Sassan Ghanbari Raad", email = "sasan.gsm@gmail.com" },
+]
+maintainers = [
+    { name = "Sassan Ghanbari Raad", email = "sasan.gsm@gmail.com" },
+]
+
+dependencies = [
+    "requests>=2.31.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.2.0",
+    "black>=24.0.0",
+    "mypy>=1.8.0",
+    "responses>=0.25.0", 
+    "respx>=0.21.0",    
+]
