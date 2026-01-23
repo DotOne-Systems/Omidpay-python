@@ -10,10 +10,16 @@ readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.12"
 authors = [
-    { name = "Sassan Ghanbari Raad", email = "sasan.gsm@gmail.com" },
+    { name = "Sassan Ghanbari Raad", email = "sasan.gsm@gmail.com"},
+    { name = "Amirreza Shokriyan", email = "aa.shokryan82@gmail.com"},
+    { name = "Arash Mohtarami", email = "arashmohtarami.aa@gmail.com"},
+    { name = "Bahare Zargarbashi", email = "bahare.zargarbashi2@gmail.com"}
 ]
 maintainers = [
-    { name = "Sassan Ghanbari Raad", email = "sasan.gsm@gmail.com" },
+    { name = "Sassan Ghanbari Raad", email = "sasan.gsm@gmail.com"},
+    { name = "Amirreza Shokriyan", email = "aa.shokryan82@gmail.com"},
+    { name = "Arash Mohtarami", email = "arashmohtarami.aa@gmail.com"},
+    { name = "Bahare Zargarbashi", email = "bahare.zargarbashi2@gmail.com"}
 ]
 
 dependencies = [

@@ -8,10 +8,30 @@ class BaseResource:
         self.config = config
 
     def _build_context(self) -> dict:
-        "WSContext for API requests"
+        """
+        Build WSContext for OmidPay API calls.
+        Prefer SessionId if available, otherwise fallback to credentials.
+        """
+        if self.config.session_id:
+            return {
+                "WSContext": {
+                    "SessionId": self.config.session_id
+                }
+            }
+
         return {
             "WSContext": {
-                "UserId": self.config.username,
+                "UserName": self.config.username,
                 "Password": self.config.password,
             }
+        }
+
+    
+    def _wrap(self, payload: dict) -> dict:
+        """
+        Wrap request payload with WSContext.
+        """
+        return {
+            **self._build_context(),
+            **payload,
         }

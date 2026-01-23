@@ -7,5 +7,9 @@ class OmidPayConfig:
 
     username: str
     password: str
+    terminal_id: str | None = None
+
+    session_id: str | None = None
+    
     base_url: str = "http://ref.omidpayment.ir/ref-payment/RestServices/mts"
     timeout: int = 30
