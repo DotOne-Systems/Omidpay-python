@@ -1,0 +1,3 @@
+class BaseHTTPClient:
+    def post(self, path: str, json: dict) -> dict:
+        ...

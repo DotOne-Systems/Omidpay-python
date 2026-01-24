@@ -6,6 +6,7 @@ class TransactionType(str, Enum):
 
     GOODS = "EN_GOODS"
     BILL = "EN_BILL"
+    CHARGE = "EN_CHARGE"
 
 
 class ResponseCode(str, Enum):
