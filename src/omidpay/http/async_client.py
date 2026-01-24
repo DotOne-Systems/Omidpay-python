@@ -1,10 +1,27 @@
-from omidpay.http.base import BaseHTTPClient
 import httpx
-
+import json
+from typing import Any
+from omidpay.http.base import BaseHTTPClient
 
 class AsyncHTTPClient(BaseHTTPClient):
-    async def post(self, path: str, json: dict) -> dict:
-        async with httpx.AsyncClient(...) as client:
-            r = await client.post(...)
-            return r.json()
+    "Asynchronous HTTP client"
+    
+    def __init__(self, base_url, timeout)-> None:
+        super().__init__(base_url, timeout)
+        self.client = httpx.AsyncClient(timeout=timeout, headers={"Content-Type": "application/json"},)
+
+    async def post(self, path, data: dict[str, Any]):
+        url = f"{self.base_url}{path}"
+
+        try:
+            response = await self.client.post(url=url, data=data)
+            response.raise_for_status()
+            return response.json()
+
+        except httpx._exceptions.ConnectTimeout as e:
+            raise e
+        
+    async def close(self):
+        await self.client.aclose()
+
 
