@@ -1,6 +1,6 @@
 "Base API resource class"
 
-from omidpay.config import OmidPayConfig
+from src.omidpay import OmidPayConfig
 
 
 class BaseResource:
@@ -21,7 +21,7 @@ class BaseResource:
 
         return {
             "WSContext": {
-                "UserName": self.config.username,
+                "UserId": self.config.username,
                 "Password": self.config.password,
             }
         }

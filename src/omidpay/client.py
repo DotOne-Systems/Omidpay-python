@@ -1,6 +1,7 @@
-from src.omidpay.resources import Transaction, AuthResource, AsyncTransaction
-from src.omidpay.http import SyncHTTPClient, AsyncHTTPClient
+from src.omidpay.resources import Auth, AsyncAuth, Transaction, AsyncTransaction
 from src.omidpay import OmidPayConfig
+from src.omidpay.http import SyncHTTPClient
+from src.omidpay.http import AsyncHTTPClient
 
 
 class OmidPayClient:
@@ -15,12 +16,12 @@ class OmidPayClient:
     def __init__(self, config: OmidPayConfig):
         self.config = config
         self.http = SyncHTTPClient(...)
-        self.auth = AuthResource(self.http, self.config)
+        self._auth = Auth(self.http, self.config)
         self._transactions = Transaction(self.http, self.config)
-        self.auth.login()
 
     def __enter__(self):
         """Enter context manager (synchronous)."""
+        self._auth.login()
         return self
 
     def __exit__(self, exc_type, exc_val, exc_tb):
@@ -33,9 +34,9 @@ class OmidPayClient:
         return self._transactions
 
     @property
-    def auth(self) -> AuthResource:
+    def auth(self) -> Auth:
         """Access the Auth resource."""
-        return self.auth
+        return self._auth
 
 
 class AsyncOmidPayClient:
@@ -50,12 +51,12 @@ class AsyncOmidPayClient:
     def __init__(self, config: OmidPayConfig):
         self.config = config
         self.http = AsyncHTTPClient()
-        self._auth = AuthResource(self.http, self.config)
+        self._auth = AsyncAuth(self.http, self.config)
         self._transactions = AsyncTransaction(self.http, self.config)
 
     async def __aenter__(self):
         """Enter async context manager, performing login."""
-        await self.auth.login()
+        await self._auth.login()
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb):
@@ -68,6 +69,6 @@ class AsyncOmidPayClient:
         return self._transactions
 
     @property
-    def auth(self) -> AuthResource:
+    def auth(self) -> AsyncAuth:
         """Access the Auth resource."""
         return self._auth

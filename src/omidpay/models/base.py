@@ -1,5 +1,5 @@
-from dataclasses import dataclass, fields
 from typing import Any, Dict
+from dataclasses import dataclass, fields
 
 @dataclass
 class BaseModel:

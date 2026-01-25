@@ -1,10 +1,12 @@
 from .base import BaseResource
+from .transactions import Transaction
+from .auth import Auth, AsyncAuth
 from .transactions import Transaction, AsyncTransaction
-from .auth import AuthResource
 
 __all__ = [
     "Transaction",
-    "AuthResource",
+    "Auth",
     "BaseResource",
+    "AsyncAuth",
     "AsyncTransaction",
 ]

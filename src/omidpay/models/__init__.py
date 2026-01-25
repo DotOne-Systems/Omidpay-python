@@ -1,3 +1,4 @@
+from .base import BaseModel
 from .enums import (
     ResponseCode,
     TransactionStatus,
@@ -16,6 +17,7 @@ from .responses import (
 from .requests import (
     BillInfo,
     KeyValue,
+    LoginRequest,
     GenerateTransactionDataToSignRequest,
     GenerateSignedDataTokenRequest,
     InquiryMerchantTokenRequest,
@@ -33,6 +35,8 @@ __all__ = [
     "ResponseCode",
     "TransactionStatus",
     "LoginResponse",
+    "LoginRequest",
+    "BaseModel",
     "BillInfo",
     "KeyValue",
     "GenerateTransactionDataToSignRequest",
