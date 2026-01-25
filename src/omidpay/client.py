@@ -1,4 +1,4 @@
-from src.omidpay.resources import Auth, AsyncAuth, Transaction, AsyncTransaction
+from src.omidpay.resources import Auth, AsyncAuth, Transaction, AsyncTransaction, Bill, AsyncBill
 from src.omidpay import OmidPayConfig
 from src.omidpay.http import SyncHTTPClient
 from src.omidpay.http import AsyncHTTPClient
@@ -18,6 +18,7 @@ class OmidPayClient:
         self.http = SyncHTTPClient(...)
         self._auth = Auth(self.http, self.config)
         self._transactions = Transaction(self.http, self.config)
+        self._bill = Bill(self.http, self.config)
 
     def __enter__(self):
         """Enter context manager (synchronous)."""
@@ -27,6 +28,7 @@ class OmidPayClient:
     def __exit__(self, exc_type, exc_val, exc_tb):
         """Exit context manager and close HTTP connection."""
         self.http.close()
+
 
     @property
     def transactions(self) -> Transaction:
@@ -38,6 +40,10 @@ class OmidPayClient:
         """Access the Auth resource."""
         return self._auth
 
+    @property
+    def bill(self) -> Bill:
+        """Access the Bill resource."""
+        return self._bill
 
 class AsyncOmidPayClient:
     """
@@ -53,6 +59,7 @@ class AsyncOmidPayClient:
         self.http = AsyncHTTPClient()
         self._auth = AsyncAuth(self.http, self.config)
         self._transactions = AsyncTransaction(self.http, self.config)
+        self._bill = AsyncBill(self.http, self.config)
 
     async def __aenter__(self):
         """Enter async context manager, performing login."""
@@ -72,3 +79,8 @@ class AsyncOmidPayClient:
     def auth(self) -> AsyncAuth:
         """Access the Auth resource."""
         return self._auth
+
+    @property
+    def bill(self) -> AsyncBill:
+        """Access the Bill resource."""
+        return self._bill
