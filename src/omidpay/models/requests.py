@@ -12,7 +12,7 @@ class LoginRequest(BaseModel):
 
 
 @dataclass
-class BillInfo:
+class BillInfo(BaseModel):
     """
     Information about a single bill for a transaction.
 
@@ -29,7 +29,7 @@ class BillInfo:
 
 
 @dataclass
-class KeyValue:
+class KeyValue(BaseModel):
     """
     Key-value pair for additional transaction info.
 
@@ -42,7 +42,7 @@ class KeyValue:
     value: str
 
 @dataclass
-class ApportionmentAccount:
+class ApportionmentAccount(BaseModel):
     """
     Apportionment account info for split payments.
 
@@ -62,7 +62,7 @@ class ApportionmentAccount:
 
 
 @dataclass
-class GenerateTransactionDataToSignRequest:
+class GenerateTransactionDataToSignRequest(BaseModel):
     """
     Request to generate transaction data for signing.
 
@@ -185,7 +185,7 @@ class GenerateTransactionDataToSignRequest:
 
 
 @dataclass
-class GenerateSignedDataTokenRequest:
+class GenerateSignedDataTokenRequest(BaseModel):
     """
     Request to generate a signed data token.
 
@@ -211,7 +211,7 @@ class GenerateSignedDataTokenRequest:
 
 
 @dataclass
-class GenerateTokenWithNoSignRequest:
+class GenerateTokenWithNoSignRequest(BaseModel):
     """
     Request to generate a token without signing.
 
@@ -280,7 +280,7 @@ class GenerateTokenWithNoSignRequest:
 
 
 @dataclass
-class InquiryMerchantTokenRequest:
+class InquiryMerchantTokenRequest(BaseModel):
     """
     Request to inquire a merchant token.
 
@@ -301,7 +301,7 @@ class InquiryMerchantTokenRequest:
 
 
 @dataclass
-class VerifyMerchantTransRequest:
+class VerifyMerchantTransRequest(BaseModel):
     """
     Request to verify a merchant transaction.
 
@@ -327,7 +327,7 @@ class VerifyMerchantTransRequest:
 
 
 @dataclass
-class SimpleVerifyMerchantTransRequest:
+class SimpleVerifyMerchantTransRequest(BaseModel):
     """
     Request for simple verification of a transaction by reference number.
 
@@ -349,7 +349,7 @@ class SimpleVerifyMerchantTransRequest:
 
 
 @dataclass
-class ReverseMerchantTransRequest:
+class ReverseMerchantTransRequest(BaseModel):
     """
     Request to reverse a merchant transaction.
 
@@ -375,7 +375,7 @@ class ReverseMerchantTransRequest:
 
 
 @dataclass
-class TransactionReportRequest:
+class TransactionReportRequest(BaseModel):
     """
     Request for transaction report.
 
