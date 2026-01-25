@@ -5,9 +5,11 @@ class TransactionType(str, Enum):
     "Transaction type for payment requests"
 
     GOODS = "EN_GOODS"
-    BILL = "EN_BILL"
+    BILL_PAY = "EN_BILL_PAY"
     CHARGE = "EN_CHARGE"
-
+    VOCHER = "EN_VOCHER"
+    TOP_UP = "EN_TOP_UP"
+    PAY_THP = "PAY_THP_EN"
 
 class ResponseCode(str, Enum):
     "Common OmidPay response codes per official documentation"
@@ -26,3 +28,7 @@ class TransactionStatus(str, Enum):
     VERIFIED = "VERIFIED"
     REVERSED = "REVERSED"
     FAILED = "FAILED"
+
+class ApportionmentAccountType:
+    MAIN = "enMain"
+    OTHER = "enOther"
