@@ -1,5 +1,6 @@
 from dataclasses import field
-from .base import BaseModel
+
+from src.omidpay.models import BaseModel
 
 
 class LoginRequest(BaseModel):

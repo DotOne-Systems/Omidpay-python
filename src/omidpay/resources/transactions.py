@@ -1,6 +1,6 @@
-from omidpay.resources.base import BaseResource
+from omidpay.resources import BaseResource
 
-class TransactionResource(BaseResource):
+class Transaction(BaseResource):
     def create():
         ...
     def verify():
