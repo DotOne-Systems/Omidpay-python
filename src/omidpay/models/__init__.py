@@ -13,6 +13,7 @@ from .responses import (
     ReverseMerchantTransResponse,
     TransactionReportResponse,
     GenerateNoSignedDataTokenResponse,
+    BillInquiryResponse
 )
 from .requests import (
     BillInfo,
@@ -26,6 +27,7 @@ from .requests import (
     TransactionReportRequest,
     SimpleVerifyMerchantTransRequest,
     GenerateTokenWithNoSignRequest,
+    BillInquiryRequest,
 )
 
 
@@ -54,5 +56,7 @@ __all__ = [
     "TransactionReportResponse",
     "GenerateTokenWithNoSignRequest",
     "GenerateNoSignedDataTokenResponse",
+    "BillInquiryRequest",
+    "BillInquiryResponse",
 ]
 

@@ -453,3 +453,8 @@ class TransactionReportRequest(BaseModel):
 
         return payload
 
+
+class BillInquiryRequest(BaseModel):
+    bill_id: str = field(metadata={"alias": "BillId"})
+    pay_id: str = field(metadata={"alias": "PayId"})
+    lang: str = field(default="fa", metadata={"alias": "Lang"})

@@ -1,6 +1,7 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import Decimal
+from base import BaseModel
 
 
 @dataclass
@@ -330,3 +331,14 @@ class TransactionReportResponse:
                 for item in data.get("transactionList", [])
             ],
         )
+
+
+class BillInquiryResponse(BaseModel):
+    result: str = field(metadata={"alias": "Result"})
+    bill_id: str | None = field(default=None, metadata={"alias": "BillId"})
+    pay_id: str | None = field(default=None, metadata={"alias": "PayId"})
+    amount: int | None = field(default=None, metadata={"alias": "Amount"})
+    service_desc: str | None = field(default=None, metadata={"alias": "ServiceDesc"})
+    logo_service: str | None = field(default=None, metadata={"alias": "LogoService"})
+    error_desc: str | None = field(default=None, metadata={"alias": "ErrorDesc"})
+    code_response: str | None = field(default=None, metadata={"alias": "CodeRespon"})
