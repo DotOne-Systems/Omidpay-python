@@ -1,7 +1,7 @@
-from src.omidpay.models import LoginRequest
-from src.omidpay.models import LoginResponse
-from src.omidpay.exceptions import AuthenticationError
-from src.omidpay.resources import BaseResource
+from omidpay.models import LoginRequest
+from omidpay.models import LoginResponse
+from omidpay.exceptions import AuthenticationError
+from omidpay.resources import BaseResource
 
 
 class Auth(BaseResource):

@@ -2,7 +2,7 @@ from typing import Any
 
 import requests
 
-from src.omidpay.http import BaseHTTPClient
+from omidpay.http import BaseHTTPClient
 
 
 class SyncHTTPClient(BaseHTTPClient):

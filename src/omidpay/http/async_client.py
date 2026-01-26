@@ -3,7 +3,7 @@ from typing import Any
 
 import httpx
 
-from src.omidpay.http import BaseHTTPClient
+from omidpay.http import BaseHTTPClient
 
 class AsyncHTTPClient(BaseHTTPClient):
     "Asynchronous HTTP client"
