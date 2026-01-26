@@ -1,6 +1,6 @@
 "Base API resource class"
 
-from src.omidpay import OmidPayConfig
+from omidpay import OmidPayConfig
 
 
 class BaseResource:

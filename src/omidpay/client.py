@@ -1,7 +1,7 @@
-from src.omidpay.resources import Auth, AsyncAuth, Transaction, AsyncTransaction, Bill, AsyncBill
-from src.omidpay import OmidPayConfig
-from src.omidpay.http import SyncHTTPClient
-from src.omidpay.http import AsyncHTTPClient
+from omidpay.resources import Auth, AsyncAuth, Transaction, AsyncTransaction, Bill, AsyncBill
+from omidpay import OmidPayConfig
+from omidpay.http import SyncHTTPClient
+from omidpay.http import AsyncHTTPClient
 
 
 class OmidPayClient:

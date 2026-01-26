@@ -1,6 +1,6 @@
-from src.omidpay.models import BillInquiryRequest, BillInquiryResponse
-from src.omidpay.exceptions import OmidPayError
-from src.omidpay.resources import BaseResource
+from omidpay.models import BillInquiryRequest, BillInquiryResponse
+from omidpay.exceptions import OmidPayError
+from omidpay.resources import BaseResource
 
 
 class Bill(BaseResource):

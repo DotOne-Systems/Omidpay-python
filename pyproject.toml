@@ -38,3 +38,5 @@ dev = [
     "responses>=0.25.0", 
     "respx>=0.21.0",    
 ]
+[tool.setuptools.packages.find]
+where = ["src"]
