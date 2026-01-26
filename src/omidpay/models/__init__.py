@@ -3,6 +3,7 @@ from .enums import (
     ResponseCode,
     TransactionStatus,
     TransactionType,
+    ApportionmentAccountType,
 )
 from .responses import (
     GenerateTransactionDataToSignResponse,
@@ -58,5 +59,6 @@ __all__ = [
     "GenerateNoSignedDataTokenResponse",
     "BillInquiryRequest",
     "BillInquiryResponse",
+    "ApportionmentAccountType"
 ]
 
