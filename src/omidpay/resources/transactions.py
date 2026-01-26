@@ -1,4 +1,4 @@
-from omidpay.resources import BaseResource
+from .base import BaseResource
 from omidpay.models import (
     GenerateTransactionDataToSignRequest,
     GenerateTransactionDataToSignResponse,

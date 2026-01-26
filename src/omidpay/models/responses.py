@@ -1,7 +1,8 @@
-from dataclasses import dataclass, field
-from datetime import datetime
 from decimal import Decimal
-from base import BaseModel
+from datetime import datetime
+from dataclasses import dataclass, field
+
+from .base import BaseModel
 
 
 @dataclass

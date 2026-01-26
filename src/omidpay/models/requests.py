@@ -1,11 +1,11 @@
-from dataclasses import field, dataclass
 from decimal import Decimal
 from datetime import datetime
+from dataclasses import field, dataclass
 
-from .enums import TransactionType, ApportionmentAccountType
 from .base import BaseModel
+from .enums import TransactionType, ApportionmentAccountType
 
-
+@dataclass
 class LoginRequest(BaseModel):
     username: str = field(metadata={"alias": "UserName"})
     password: str = field(metadata={"alias": "Password"})

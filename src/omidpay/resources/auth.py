@@ -1,7 +1,6 @@
-from omidpay.models import LoginRequest
-from omidpay.models import LoginResponse
+from .base import BaseResource
+from omidpay.models import LoginRequest, LoginResponse
 from omidpay.exceptions import AuthenticationError
-from omidpay.resources import BaseResource
 
 
 class Auth(BaseResource):
@@ -19,7 +18,7 @@ class Auth(BaseResource):
         )
 
         payload = self._wrap(req.to_dict())
-        resp = self._http.post("/Login", json=payload)
+        resp = self._http.post("/Login", data=payload)
 
         result = LoginResponse.from_dict(resp)
         if result.result != "ER_SUCCEED":

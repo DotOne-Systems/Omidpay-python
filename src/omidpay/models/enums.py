@@ -29,6 +29,6 @@ class TransactionStatus(str, Enum):
     REVERSED = "REVERSED"
     FAILED = "FAILED"
 
-class ApportionmentAccountType:
+class ApportionmentAccountType(str, Enum):
     MAIN = "enMain"
     OTHER = "enOther"
