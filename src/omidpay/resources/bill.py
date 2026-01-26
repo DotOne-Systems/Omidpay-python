@@ -1,6 +1,6 @@
+from .base import BaseResource
+from omidpay.exceptions import OmidPayException
 from omidpay.models import BillInquiryRequest, BillInquiryResponse
-from omidpay.exceptions import OmidPayError
-from omidpay.resources import BaseResource
 
 
 class Bill(BaseResource):
@@ -28,7 +28,7 @@ class Bill(BaseResource):
 
         result = BillInquiryResponse.from_dict(resp)
         if result.result != "ER_SUCCEED":
-            raise OmidPayError(result.error_desc or result.result)
+            raise OmidPayException(result.error_desc or result.result)
 
         return result
 
@@ -58,6 +58,6 @@ class AsyncBill(BaseResource):
 
         result = BillInquiryResponse.from_dict(resp)
         if result.result != "ER_SUCCEED":
-            raise OmidPayError(result.error_desc or result.result)
+            raise OmidPayException(result.error_desc or result.result)
 
         return result
