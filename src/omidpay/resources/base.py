@@ -1,6 +1,9 @@
 "Base API resource class"
 
+from datetime import datetime
 from omidpay import OmidPayConfig
+from omidpay.models.enums import ResponseCode
+from omidpay.exceptions import APIException
 
 
 class BaseResource:
@@ -26,12 +29,21 @@ class BaseResource:
             }
         }
 
-    
-    def _wrap(self, payload: dict) -> dict:
-        """
-        Wrap request payload with WSContext.
-        """
-        return {
-            **self._build_context(),
-            **payload,
-        }
+    def _check_response(self, response: dict) -> None:
+        result = response.get("Result", "")
+        if result != ResponseCode.SUCCESS.value:
+            raise APIException(
+                f"API request failed: {result}",
+                response_code=result,
+                error_desc=response.get("ErrorDesc"),
+            )
+
+    def _parse_date(self, date_str: str | None) -> datetime | None:
+        """Parse ISO date string from API response."""
+        if not date_str:
+            return None
+        try:
+            # Handle both ISO format and formats with 'Z'
+            return datetime.fromisoformat(date_str.replace("Z", "+00:00"))
+        except (ValueError, AttributeError):
+            return None
