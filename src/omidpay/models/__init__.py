@@ -8,7 +8,7 @@ from .enums import (
 from .responses import (
     GenerateTransactionDataToSignResponse,
     LoginResponse,
-    GenerateSignedDataTokenResponse,
+    TokenResponseNoSign,
     InquiryMerchantTokenResponse,
     VerifyMerchantTransResponse,
     ReverseMerchantTransResponse,
