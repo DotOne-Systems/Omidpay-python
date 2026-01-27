@@ -16,13 +16,14 @@ from omidpay.models import (
     TransactionReportRequest,
     TransactionReportResponse,
     SimpleVerifyMerchantTransRequest,
-    GenerateTokenWithNoSignRequest,
+    TokenResponseNoSign,
     GenerateNoSignedDataTokenResponse,
     BillInfo,
     ApportionmentAccount,
     KeyValue,
     TransactionType,
 )
+from omidpay.models.requests import GenerateTokenPayload, VerifyTransactionPayload
 
 
 class Transaction(BaseResource):
@@ -209,28 +210,21 @@ class Transaction(BaseResource):
         token: str,
         ref_num: str
     ) -> VerifyMerchantTransResponse:
-        """
-        **Description**
-        Verifies a merchant transaction to ensure its validity and that the payment was processed successfully.
 
-        **Parameters**
-
-        * `token`: `str`
-          The merchant's token.
-        * `ref_num`: `str`
-          The transaction reference number, used to identify the specific transaction.
-
-        **Returns**
-        `VerifyMerchantTransResponse`
-        A response indicating whether the transaction was successfully verified.
-        """
-        request = VerifyMerchantTransRequest(token=token, ref_num=ref_num)
-        payload = self._wrap(request.to_payload())
+        # type-safe payload
+        verify_payload: VerifyTransactionPayload = {
+            "Token": token,
+            "RefNum": ref_num,
+        }
+        
+        # merger
+        payload = {**self._build_context(), **verify_payload}
 
         response = self._http.post(
             "/ref-payment/RestServices/mts/verifyMerchantTrans/",
             json=payload,
         )
+        self._check_response(response)
 
         return VerifyMerchantTransResponse.from_dict(response)
 
@@ -370,65 +364,41 @@ class Transaction(BaseResource):
         reserve_num: str,
         amount: Decimal,
         redirect_url: str,
-        terminal_id: str = None,
-        product_id: str = None,
-        goods_reference_id: str = None,
-        merchant_goods_reference_id: str = None,
-        mobile_no: str = None,
-        email: str = None
-    ) -> GenerateNoSignedDataTokenResponse:
-        """
-        **Description**
-        Generates a token without the need for signing. This token can be used for processing payments without an additional signing step.
+        terminal_id: str | None = None,
+        product_id: str | None = None,
+        goods_reference_id: str | None = None,
+        merchant_goods_reference_id: str | None = None,
+        mobile_no: str | None = None,
+        email: str | None = None
+    ) -> TokenResponseNoSign:
 
-        **Parameters**
-
-        * `trans_type`: `TransactionType`
-          The type of the transaction.
-        * `reserve_num`: `str`
-          The unique reserve number for the transaction.
-        * `amount`: `Decimal`
-          The amount to be processed.
-        * `redirect_url`: `str`
-          The URL for redirection after the transaction.
-        * `terminal_id`: `str` or `None`, optional
-          Terminal identifier for the transaction.
-        * `product_id`: `str` or `None`, optional
-          Product ID for the transaction.
-        * `goods_reference_id`: `str` or `None`, optional
-          Goods reference ID.
-        * `merchant_goods_reference_id`: `str` or `None`, optional
-          Merchant reference ID.
-        * `mobile_no`: `str` or `None`, optional
-          Customer’s mobile number.
-        * `email`: `str` or `None`, optional
-          Customer’s email address.
-
-        **Returns**
-        `GenerateNoSignedDataTokenResponse`
-        A response containing the token and its expiration details.
-        """
-        request = GenerateTokenWithNoSignRequest(
-            trans_type=trans_type,
-            reserve_num=reserve_num,
-            amount=amount,
-            redirect_url=redirect_url,
-            terminal_id=terminal_id,
-            product_id=product_id,
-            goods_reference_id=goods_reference_id,
-            merchant_goods_reference_id=merchant_goods_reference_id,
-            mobile_no=mobile_no,
-            email=email
-        )
-        payload = self._wrap(request.to_payload())
-
+        token_payload: GenerateTokenPayload = {
+            "TransType": trans_type.value,
+            "ReserveNum": reserve_num,
+            "Amount": str(amount),
+            "RedirectUrl": redirect_url,
+            "TerminalId": terminal_id or "",
+            "ProductId": product_id or "",
+            "GoodsReferenceID": goods_reference_id or "",
+            "MerchatGoodReferenceID": merchant_goods_reference_id or "",
+            "MobileNo": mobile_no or "",
+            "Email": email or "",
+        }
+        
+        # Merge with context
+        payload = {**self._build_context(), **token_payload}
+        
         response = self._http.post(
             "/ref-payment/RestServices/mts/generateTokenWithNoSign/",
             json=payload,
         )
+        self._check_response(response)
 
-        return GenerateNoSignedDataTokenResponse.from_dict(response)
-
+        return TokenResponseNoSign(
+            result=response["Result"],
+            token=response.get("Token"),
+            expiration_date=self._parse_date(response.get("ExpirationDate")),
+        )
 
 class AsyncTransaction(BaseResource):
     """
@@ -807,26 +777,34 @@ class AsyncTransaction(BaseResource):
           Customer’s email address.
 
         **Returns**
-        `GenerateNoSignedDataTokenResponse`
+        `TokenResponseNoSign`
         A response containing the token and its expiration details.
         """
-        request = GenerateTokenWithNoSignRequest(
-            trans_type=trans_type,
-            reserve_num=reserve_num,
-            amount=amount,
-            redirect_url=redirect_url,
-            terminal_id=terminal_id,
-            product_id=product_id,
-            goods_reference_id=goods_reference_id,
-            merchant_goods_reference_id=merchant_goods_reference_id,
-            mobile_no=mobile_no,
-            email=email
-        )
-        payload = self._wrap(request.to_payload())
+
+        token_payload: GenerateTokenPayload = {
+            "TransType": trans_type.value,
+            "ReserveNum": reserve_num,
+            "Amount": str(amount),
+            "RedirectUrl": redirect_url,
+            "TerminalId": terminal_id or "",
+            "ProductId": product_id or "",
+            "GoodsReferenceID": goods_reference_id or "",
+            "MerchatGoodReferenceID": merchant_goods_reference_id or "",
+            "MobileNo": mobile_no or "",
+            "Email": email or "",
+        }
+        
+        # merger
+        payload = {**self._build_context(), **token_payload}
 
         response = await self._http.post(
             "/ref-payment/RestServices/mts/generateTokenWithNoSign/",
             json=payload,
         )
+        self._check_response(response)
 
-        return GenerateNoSignedDataTokenResponse.from_dict(response)
+        return TokenResponseNoSign(
+            result=response["Result"],
+            token=response.get("Token"),
+            expiration_date=self._parse_date(response.get("ExpirationDate")),
+        )
