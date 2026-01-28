@@ -399,6 +399,26 @@ class VerifyMerchantTransRequest(BaseModel):
 
 
 # class BillInquiryRequest(BaseModel):
+#     """
+#     Bill inquiry request model.
+
+#     This model represents the payload sent to the OmidPay bill inquiry
+#     service. It contains the required identifiers needed to retrieve
+#     bill and payment information.
+
+#     **Attributes**
+
+#     * `bill_id`: `str`
+#       The unique bill identifier issued by the billing authority.
+#       This field is serialized as ``BillId`` in the request payload.
+#     * `pay_id`: `str`
+#       The payment identifier associated with the bill.
+#       This field is serialized as ``PayId`` in the request payload.
+#     * `lang`: `str`, optional
+#       The response language code. Defaults to ``"fa"``.
+#       This field is serialized as ``Lang`` in the request payload.
+#     """
+
 #     bill_id: str = field(metadata={"alias": "BillId"})
 #     pay_id: str = field(metadata={"alias": "PayId"})
 #     lang: str = field(default="fa", metadata={"alias": "Lang"})
