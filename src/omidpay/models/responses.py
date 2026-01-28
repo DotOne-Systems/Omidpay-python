@@ -348,6 +348,55 @@ class VerifyResponse(BaseResponse):
 
 
 # class BillInquiryResponse(BaseModel):
+#     """
+#     Bill inquiry response model.
+
+#     This model represents the response returned by the OmidPay bill inquiry
+#     service. It includes bill details, payment information, and the result
+#     status of the inquiry.
+
+#     A successful response is indicated by ``result == "ER_SUCCEED"``.
+#     In case of failure, error-related fields may be populated and should
+#     be handled by the caller (typically by raising an exception at the
+#     resource layer).
+
+#     **Attributes**
+
+#     * `result`: `str`
+#       The result code returned by the service. Indicates whether the inquiry
+#       was successful (e.g., ``"ER_SUCCEED"``).
+#     * `bill_id`: `str` or `None`
+#       The bill identifier associated with the inquiry.
+#       Serialized as ``BillId``.
+#     * `pay_id`: `str` or `None`
+#       The payment identifier associated with the bill.
+#       Serialized as ``PayId``.
+#     * `amount`: `int` or `None`
+#       The payable amount for the bill.
+#       Serialized as ``Amount``.
+#     * `service_desc`: `str` or `None`
+#       A human-readable description of the bill service.
+#       Serialized as ``ServiceDesc``.
+#     * `logo_service`: `str` or `None`
+#       A URL or identifier for the service logo.
+#       Serialized as ``LogoService``.
+#     * `error_desc`: `str` or `None`
+#       A textual description of the error, if the inquiry failed.
+#       Serialized as ``ErrorDesc`` as ``Amount``.
+#     * `service_desc`: `str` or `None`
+#       A human-readable description of the bill service.
+#       Serialized as ``ServiceDesc``.
+#     * `logo_service`: `str` or `None`
+#       A URL or identifier for the service logo.
+#       Serialized as ``LogoService``.
+#     * `error_desc`: `str` or `None`
+#       A textual description of the error, if the inquiry failed.
+#       Serialized as ``ErrorDesc``.
+#     * `code_response`: `str` or `None`
+#       A service-specific response or error code.
+#       Serialized as ``CodeRespon``.
+#     """
+
 #     result: str = field(metadata={"alias": "Result"})
 #     bill_id: str | None = field(default=None, metadata={"alias": "BillId"})
 #     pay_id: str | None = field(default=None, metadata={"alias": "PayId"})
