@@ -8,11 +8,11 @@ from .base import BaseHTTPClient
 class AsyncHTTPClient(BaseHTTPClient):
     "Asynchronous HTTP client"
     
-    def __init__(self, base_url, timeout)-> None:
+    def __init__(self, base_url, timeout) -> None:
         super().__init__(base_url, timeout)
         self.client = httpx.AsyncClient(timeout=timeout, headers={"Content-Type": "application/json"},)
 
-    async def post(self, path, data: dict[str, Any]):
+    async def post(self, path, data: dict[str, Any]) -> dict:
         url = f"{self.base_url}{path}"
 
         try:
@@ -23,7 +23,7 @@ class AsyncHTTPClient(BaseHTTPClient):
         except httpx._exceptions.ConnectTimeout as e:
             raise e
         
-    async def close(self):
+    async def close(self) -> None:
         await self.client.aclose()
 
 
