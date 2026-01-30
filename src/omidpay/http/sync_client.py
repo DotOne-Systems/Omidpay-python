@@ -12,10 +12,10 @@ class SyncHTTPClient(BaseHTTPClient):
         super().__init__(base_url, timeout)
         self.session = requests.Session()
 
-    def post(self, path: str, data: dict[str, Any]) -> dict[str, Any]:
+    def post(self, path: str, *, json: dict[str, Any]) -> dict[str, Any]:
         try:
             url = f"{self.base_url}{path}"
-            response = self.session.post(url, data=data, headers={"Content-Type": "application/json"},)
+            response = self.session.post(url, json=json, timeout=self.timeout)
             response.raise_for_status()
         except requests.exceptions.ConnectTimeout as e:
             raise e
@@ -23,7 +23,6 @@ class SyncHTTPClient(BaseHTTPClient):
             raise e
 
         return response.json()
-    
-    def close(self)-> None:
-        return self.session.close()
 
+    def close(self) -> None:
+        return self.session.close()
