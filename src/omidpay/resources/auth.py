@@ -17,8 +17,8 @@ class Auth(BaseResource):
             password=self.config.password,
         )
 
-        payload = self._wrap(req.to_dict())
-        resp = self._http.post("/Login", data=payload)
+        payload = self._wrap(req.to_payload())
+        resp = self._http.post("/Login", json=payload)
 
         result = LoginResponse.from_dict(resp)
         if result.result != "ER_SUCCEED":
@@ -42,7 +42,7 @@ class AsyncAuth(BaseResource):
             password=self.config.password,
         )
 
-        payload = self._wrap(req.to_dict())
+        payload = self._wrap(req.to_payload())
         resp = await self._http.post("/Login", json=payload)
 
         result = LoginResponse.from_dict(resp)

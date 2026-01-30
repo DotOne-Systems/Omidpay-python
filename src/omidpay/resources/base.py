@@ -11,16 +11,9 @@ class BaseResource:
         self.config = config
 
     def _build_context(self) -> dict:
-        """
-        Build WSContext for OmidPay API calls.
-        Prefer SessionId if available, otherwise fallback to credentials.
-        """
+        "Build WSContext for OmidPay API calls. SessionId if available, otherwise return credentials"
         if self.config.session_id:
-            return {
-                "WSContext": {
-                    "SessionId": self.config.session_id
-                }
-            }
+            return {"WSContext": {"SessionId": self.config.session_id}}
 
         return {
             "WSContext": {
@@ -32,11 +25,14 @@ class BaseResource:
     def _check_response(self, response: dict) -> None:
         result = response.get("Result", "")
         if result != ResponseCode.SUCCESS.value:
+            error_desc = response.get("ErrorDesc", "")
             raise APIException(
-                f"API request failed: {result}",
+                f"API request failed: {result} - {error_desc}",
                 response_code=result,
-                error_desc=response.get("ErrorDesc"),
             )
+
+    def _wrap(self, request_payload: dict) -> dict:
+        return {**self._build_context(), **request_payload}
 
     def _parse_date(self, date_str: str | None) -> datetime | None:
         """Parse ISO date string from API response."""
