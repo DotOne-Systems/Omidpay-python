@@ -21,7 +21,7 @@ omidpay-python/
         ├── config.py
         ├── exceptions.py
         │
-        ├── transport/
+        ├── http/
         │   ├── __init__.py
         │   ├── base.py              # abstract base http client
         │   ├── sync_client.py
@@ -30,11 +30,16 @@ omidpay-python/
         ├── resources/
         │   ├── __init__.py
         │   ├── base.py
-        │   ├── reports.py
-        │   └── payments.py
+        │   ├── auth.py
+        │   ├── bill.py
+        │   └── transactions.py
         │
         └── models/                  # schemas & enums
-            └── __init__.py
+            ├── __init__.py
+            ├── base.py
+            ├── requests.py
+            ├── responses.py
+            └── enums.py
 ```
 
 ## v0.1.0
