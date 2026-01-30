@@ -1,4 +1,11 @@
-from omidpay.resources import Auth, AsyncAuth, Transaction, AsyncTransaction, Bill, AsyncBill
+from omidpay.resources import (
+    Auth,
+    AsyncAuth,
+    Bill,
+    AsyncBill,
+    Transaction,
+    AsyncTransaction,
+)
 from omidpay import OmidPayConfig
 from omidpay.http import SyncHTTPClient
 from omidpay.http import AsyncHTTPClient
@@ -7,14 +14,12 @@ from omidpay.http import AsyncHTTPClient
 class OmidPayClient:
     """
     Synchronous client for OmidPay API.
-    Provides access to authentication and transaction resources.
+    Provides access to authentication, bill, and transaction resources.
     """
+
     def __init__(self, config: OmidPayConfig):
         self.config = config
-        self.http = SyncHTTPClient(
-            base_url=config.base_url,
-            timeout=config.timeout
-        )
+        self.http = SyncHTTPClient(base_url=config.base_url, timeout=config.timeout)
         self._auth = Auth(self.http, self.config)
         self._transactions = Transaction(self.http, self.config)
         self._bill = Bill(self.http, self.config)
@@ -26,7 +31,6 @@ class OmidPayClient:
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         self.http.close()
-
 
     @property
     def transactions(self) -> Transaction:
@@ -40,13 +44,15 @@ class OmidPayClient:
     def bill(self) -> Bill:
         return self._bill
 
+
 class AsyncOmidPayClient:
     "Asynchronous client for OmidPay API. async context management to handle authentication and HTTP lifecycle"
+
     def __init__(self, config: OmidPayConfig):
         self.config = config
         self.http = AsyncHTTPClient(
             base_url=config.base_url,
-            timeout=config.timeout if hasattr(config, 'timeout') else 30
+            timeout=config.timeout if hasattr(config, "timeout") else 30,
         )
         self._auth = AsyncAuth(self.http, self.config)
         self._transactions = AsyncTransaction(self.http, self.config)
