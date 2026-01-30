@@ -59,7 +59,7 @@ class Bill(BaseResource):
             lang=lang,
         )
 
-        payload = self._wrap(req.to_dict())
+        payload = self._wrap(req.to_payload())
         resp = self._http.post("/BillInquiry", json=payload)
 
         result = BillInquiryResponse.from_dict(resp)
@@ -126,7 +126,7 @@ class AsyncBill(BaseResource):
             lang=lang,
         )
 
-        payload = self._wrap(req.to_dict())
+        payload = self._wrap(req.to_payload())
         resp = await self._http.post("/BillInquiry", json=payload)
 
         result = BillInquiryResponse.from_dict(resp)
