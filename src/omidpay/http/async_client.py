@@ -1,3 +1,5 @@
+"""Async HTTP client used by OmidPay resources."""
+
 from typing import Any
 
 import httpx
@@ -7,9 +9,15 @@ from omidpay.exceptions import APIException
 
 
 class AsyncHTTPClient(BaseHTTPClient):
-    "Asynchronous HTTP client"
+    """Asynchronous HTTP client."""
 
     def __init__(self, base_url, timeout, verify_ssl=True) -> None:
+        """Create an httpx-based async HTTP client.
+
+        :param base_url: Base URL for OmidPay REST services.
+        :param timeout: Request timeout in seconds.
+        :param verify_ssl: Whether to verify SSL certificates.
+        """
         super().__init__(base_url, timeout, verify_ssl)
         self.client = httpx.AsyncClient(
             timeout=timeout,
@@ -18,6 +26,13 @@ class AsyncHTTPClient(BaseHTTPClient):
         )
 
     async def post(self, path: str, *, json_data: dict[str, Any]) -> dict[str, Any]:
+        """POST JSON data asynchronously and return the parsed response.
+
+        :param path: Endpoint path relative to the base URL.
+        :param json_data: JSON payload to send to the API.
+        :return: Parsed JSON response payload.
+        :raises APIException: If the API returns invalid JSON or non-200 status.
+        """
         url = f"{self.base_url}{path}"
 
         try:
@@ -52,4 +67,5 @@ class AsyncHTTPClient(BaseHTTPClient):
         return payload
 
     async def close(self) -> None:
+        """Close the underlying httpx async client."""
         await self.client.aclose()

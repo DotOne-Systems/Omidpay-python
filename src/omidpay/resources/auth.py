@@ -1,16 +1,27 @@
+"""Authentication resources for OmidPay sessions."""
+
 from .base import BaseResource
 from omidpay.models import LoginRequest, LoginResponse
 from omidpay.exceptions import AuthenticationError
 
 
 class Auth(BaseResource):
+    """Synchronous authentication resource."""
+
     def __init__(self, http, config):
+        """Create the auth resource with an HTTP client and config.
+
+        :param http: Synchronous HTTP client instance.
+        :param config: Client configuration with credentials and options.
+        """
         super().__init__(config)
         self._http = http
 
     def login(self) -> str:
-        """
-        Authenticate and store SessionId in config.
+        """Authenticate and store the SessionId in configuration.
+
+        :return: Session ID returned by the API.
+        :raises AuthenticationError: When authentication fails.
         """
         req = LoginRequest(
             username=self.config.username,
@@ -29,13 +40,22 @@ class Auth(BaseResource):
 
 
 class AsyncAuth(BaseResource):
+    """Asynchronous authentication resource."""
+
     def __init__(self, http, config):
+        """Create the async auth resource with an HTTP client and config.
+
+        :param http: Async HTTP client instance.
+        :param config: Client configuration with credentials and options.
+        """
         super().__init__(config)
         self._http = http
 
     async def login(self) -> str:
-        """
-        Async Authenticate and store SessionId in config.
+        """Authenticate asynchronously and store the SessionId in configuration.
+
+        :return: Session ID returned by the API.
+        :raises AuthenticationError: When authentication fails.
         """
         req = LoginRequest(
             username=self.config.username,

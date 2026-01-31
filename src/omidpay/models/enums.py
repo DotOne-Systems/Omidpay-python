@@ -1,9 +1,9 @@
-"Enums for OmidPay package"
+"""Enum types used by the OmidPay SDK."""
 from enum import Enum
 
 
 class TransactionType(str, Enum):
-    "Transaction type for payment requests"
+    """Transaction type for payment requests."""
 
     GOODS = "EN_GOODS"
     BILL_PAY = "EN_BILL_PAY"
@@ -12,8 +12,9 @@ class TransactionType(str, Enum):
     TOP_UP = "EN_TOP_UP"
     PAY_THP = "PAY_THP_EN"
 
+
 class ResponseCode(str, Enum):
-    "Common OmidPay response codes per official documentation"
+    """Common OmidPay response codes per official documentation."""
 
     SUCCESS = "SUCCEED_ER"
     INVALID_CREDENTIALS = "INVALID_USERNAME_PASSWORD"
@@ -25,11 +26,16 @@ class ResponseCode(str, Enum):
 
 
 class TransactionStatus(str, Enum):
+    """High-level transaction states returned by the API."""
+
     PENDING = "PENDING"
     VERIFIED = "VERIFIED"
     REVERSED = "REVERSED"
     FAILED = "FAILED"
 
+
 class ApportionmentAccountType(str, Enum):
+    """Account type used for apportionment settings."""
+
     MAIN = "enMain"
     OTHER = "enOther"
