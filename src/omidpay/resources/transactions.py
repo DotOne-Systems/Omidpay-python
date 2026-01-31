@@ -41,6 +41,7 @@ class Transaction(BaseResource):
         request = GenerateTokenWithNoSignRequest(
             trans_type=trans_type,
             reserve_num=reserve_num,
+            merchant_id=self.config.merchant_id,
             amount=amount,
             redirect_url=redirect_url,
             terminal_id=terminal_id,
@@ -104,6 +105,7 @@ class AsyncTransaction(BaseResource):
         request = GenerateTokenWithNoSignRequest(
             trans_type=trans_type,
             reserve_num=reserve_num,
+            merchant_id=self.config.merchant_id,
             amount=amount,
             redirect_url=redirect_url,
             terminal_id=terminal_id,

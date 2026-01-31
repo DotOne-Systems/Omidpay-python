@@ -60,7 +60,7 @@ class Bill(BaseResource):
         )
 
         payload = self._wrap(req.to_payload())
-        resp = self._http.post("/BillInquiry", json=payload)
+        resp = self._http.post("/BillInquiry/", json=payload)
 
         result = BillInquiryResponse.from_dict(resp)
         if result.result != "ER_SUCCEED":
@@ -127,7 +127,7 @@ class AsyncBill(BaseResource):
         )
 
         payload = self._wrap(req.to_payload())
-        resp = await self._http.post("/BillInquiry", json=payload)
+        resp = await self._http.post("/BillInquiry/", json=payload)
 
         result = BillInquiryResponse.from_dict(resp)
         if result.result != "ER_SUCCEED":

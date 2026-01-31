@@ -19,7 +19,7 @@ class OmidPayClient:
 
     def __init__(self, config: OmidPayConfig):
         self.config = config
-        self.http = SyncHTTPClient(base_url=config.base_url, timeout=config.timeout)
+        self.http = SyncHTTPClient(base_url=config.base_url, timeout=config.timeout, verify_ssl=config.verify_ssl)
         self._auth = Auth(self.http, self.config)
         self._transactions = Transaction(self.http, self.config)
         self._bill = Bill(self.http, self.config)
@@ -53,6 +53,7 @@ class AsyncOmidPayClient:
         self.http = AsyncHTTPClient(
             base_url=config.base_url,
             timeout=config.timeout if hasattr(config, "timeout") else 30,
+            verify_ssl=config.verify_ssl if hasattr(config, "verify_ssl") else True,
         )
         self._auth = AsyncAuth(self.http, self.config)
         self._transactions = AsyncTransaction(self.http, self.config)
