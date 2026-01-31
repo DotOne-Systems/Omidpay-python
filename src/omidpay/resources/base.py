@@ -24,7 +24,8 @@ class BaseResource:
 
     def _check_response(self, response: dict) -> None:
         result = response.get("Result", "")
-        if result != ResponseCode.SUCCESS.value:
+        success_codes = {ResponseCode.SUCCESS.value, "erSucceed"}
+        if result not in success_codes:
             error_desc = response.get("ErrorDesc", "")
             raise APIException(
                 f"API request failed: {result} - {error_desc}",

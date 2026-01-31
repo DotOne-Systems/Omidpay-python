@@ -27,7 +27,7 @@ class OmidPayClient:
     def __enter__(self):
         return self
 
-    def __exit__(self):
+    def __exit__(self, exc_type, exc, tb):
         self.http.close()
 
     @property
@@ -60,7 +60,7 @@ class AsyncOmidPayClient:
     async def __aenter__(self):
         return self
 
-    async def __aexit__(self):
+    async def __aexit__(self, exc_type, exc, tb):
         await self.http.close()
 
     @property
