@@ -8,11 +8,12 @@ from .base import BaseHTTPClient
 class AsyncHTTPClient(BaseHTTPClient):
     "Asynchronous HTTP client"
 
-    def __init__(self, base_url, timeout) -> None:
-        super().__init__(base_url, timeout)
+    def __init__(self, base_url, timeout, verify_ssl=True) -> None:
+        super().__init__(base_url, timeout, verify_ssl)
         self.client = httpx.AsyncClient(
             timeout=timeout,
             headers={"Content-Type": "application/json"},
+            verify=verify_ssl,
         )
 
     async def post(self, path: str, *, json: dict[str, Any]) -> dict[str, Any]:

@@ -11,6 +11,7 @@ class GenerateTokenWithNoSignRequest(BaseModel):
 
     trans_type: TransactionType
     reserve_num: str
+    merchant_id: str
     amount: Decimal
     redirect_url: str
     terminal_id: str | None = None
@@ -24,7 +25,8 @@ class GenerateTokenWithNoSignRequest(BaseModel):
         return {
             "TransType": self.trans_type.value,
             "ReserveNum": self.reserve_num,
-            "Amount": str(self.amount),
+            "MerchantId": self.merchant_id,
+            "Amount": str(int(self.amount)),
             "RedirectUrl": self.redirect_url,
             "TerminalId": self.terminal_id or "",
             "ProductId": self.product_id or "",
