@@ -55,7 +55,7 @@ class Transaction(BaseResource):
 
         response = self._http.post(
             "/generateTokenWithNoSign/",
-            json=payload,
+            json_data=payload,
         )
         self._check_response(response)
         return TokenResponseNoSign.from_dict(response)
@@ -70,7 +70,7 @@ class Transaction(BaseResource):
 
         response = self._http.post(
             "/verifyMerchantTrans/",
-            json=payload,
+            json_data=payload,
         )
         self._check_response(response)
         return VerifyMerchantTransResponse.from_dict(response)
@@ -119,7 +119,7 @@ class AsyncTransaction(BaseResource):
 
         response = await self._http.post(
             "/generateTokenWithNoSign/",
-            json=payload,
+            json_data=payload,
         )
         self._check_response(response)
         return TokenResponseNoSign.from_dict(response)
@@ -134,7 +134,7 @@ class AsyncTransaction(BaseResource):
 
         response = await self._http.post(
             "/verifyMerchantTrans/",
-            json=payload,
+            json_data=payload,
         )
         self._check_response(response)
         return VerifyMerchantTransResponse.from_dict(response)

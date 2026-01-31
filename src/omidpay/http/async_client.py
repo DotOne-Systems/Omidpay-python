@@ -3,6 +3,7 @@ from typing import Any
 import httpx
 
 from .base import BaseHTTPClient
+from omidpay.exceptions import APIException
 
 
 class AsyncHTTPClient(BaseHTTPClient):
@@ -16,16 +17,39 @@ class AsyncHTTPClient(BaseHTTPClient):
             verify=verify_ssl,
         )
 
-    async def post(self, path: str, *, json: dict[str, Any]) -> dict[str, Any]:
+    async def post(self, path: str, *, json_data: dict[str, Any]) -> dict[str, Any]:
         url = f"{self.base_url}{path}"
 
         try:
-            response = await self.client.post(url=url, json=json)
-            response.raise_for_status()
-            return response.json()
-
+            response = await self.client.post(url=url, json=json_data)
         except httpx._exceptions.ConnectTimeout as e:
             raise e
+
+        status_code = response.status_code
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise APIException(
+                f"Invalid JSON response from API (HTTP {status_code}).",
+                response_code=str(status_code),
+            ) from exc
+
+        if status_code != 200:
+            error_desc = ""
+            if isinstance(payload, dict):
+                error_desc = payload.get("ErrorDesc") or payload.get("Message") or ""
+            message = f"HTTP {status_code} returned from API."
+            if error_desc:
+                message = f"{message} {error_desc}"
+            raise APIException(message, response_code=str(status_code))
+
+        if not isinstance(payload, dict):
+            raise APIException(
+                "Unexpected response format from API.",
+                response_code=str(status_code),
+            )
+
+        return payload
 
     async def close(self) -> None:
         await self.client.aclose()
