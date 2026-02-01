@@ -1,15 +1,11 @@
 API Reference
 =============
 
-Client
-------
+.. toctree::
+   :maxdepth: 2
+   :caption: API Sections:
 
-.. automodule:: omidpay.client
-   :members:
-   :undoc-members:
-
-Models
-------
-
-.. automodule:: omidpay.models.payment
-   :members:
+   api_core
+   api_http
+   api_models
+   api_resources

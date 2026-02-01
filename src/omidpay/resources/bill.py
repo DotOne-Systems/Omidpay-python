@@ -1,3 +1,5 @@
+"""Bill inquiry resources for OmidPay."""
+
 from .base import BaseResource
 from omidpay.exceptions import OmidPayException
 from omidpay.models import BillInquiryRequest, BillInquiryResponse
@@ -12,11 +14,10 @@ class Bill(BaseResource):
     """
 
     def __init__(self, http, config):
-        """
-        Initialize Bill resource.
+        """Initialize Bill resource.
 
-        :param http: HTTP client instance
-        :param config: OmidPay configuration object
+        :param http: Synchronous HTTP client instance.
+        :param config: Client configuration with credentials and options.
         """
         super().__init__(config)
         self._http = http
@@ -27,31 +28,13 @@ class Bill(BaseResource):
         pay_id: str,
         lang: str,
     ) -> BillInquiryResponse:
-        """
-        **Description**
-        Performs a bill inquiry using the provided bill and payment identifiers.
-        This service retrieves bill details and payment status from OmidPay.
+        """Perform a bill inquiry using bill and payment identifiers.
 
-        **Parameters**
-
-        * `bill_id`: `str`
-          The unique bill identifier issued by the billing authority.
-        * `pay_id`: `str`
-          The payment identifier associated with the bill.
-        * `lang`: `str`
-          The response language code (e.g., ``"fa"``, ``"en"``).
-
-        **Returns**
-        `BillInquiryResponse`
-        A response object containing bill details, payment information,
-        and the inquiry result status.
-
-        **Raises**
-
-        * `OmidPayException`:
-          If the inquiry request fails or the response result is not successful.
-          The exception message is derived from the response error description
-          or result code.
+        :param bill_id: Unique bill identifier issued by the billing authority.
+        :param pay_id: Payment identifier associated with the bill.
+        :param lang: Response language code (e.g., ``"fa"``, ``"en"``).
+        :return: Bill inquiry response with bill and payment details.
+        :raises OmidPayException: If the inquiry result is not successful.
         """
         req = BillInquiryRequest(
             bill_id=bill_id,
@@ -78,11 +61,10 @@ class AsyncBill(BaseResource):
     """
 
     def __init__(self, http, config):
-        """
-        Initialize AsyncBill resource.
+        """Initialize AsyncBill resource.
 
-        :param http: Async HTTP client instance
-        :param config: OmidPay configuration object
+        :param http: Async HTTP client instance.
+        :param config: Client configuration with credentials and options.
         """
         super().__init__(config)
         self._http = http
@@ -93,32 +75,13 @@ class AsyncBill(BaseResource):
         pay_id: str,
         lang: str,
     ) -> BillInquiryResponse:
-        """
-        **Description**
-        Asynchronously performs a bill inquiry using the provided bill and
-        payment identifiers. This service retrieves bill details and payment
-        status from OmidPay without blocking the event loop.
+        """Perform a bill inquiry asynchronously.
 
-        **Parameters**
-
-        * `bill_id`: `str`
-          The unique bill identifier issued by the billing authority.
-        * `pay_id`: `str`
-          The payment identifier associated with the bill.
-        * `lang`: `str`
-          The response language code (e.g., ``"fa"``, ``"en"``).
-
-        **Returns**
-        `BillInquiryResponse`
-        A response object containing bill details, payment information,
-        and the inquiry result status.
-
-        **Raises**
-
-        * `OmidPayException`:
-          If the inquiry request fails or the response result is not successful.
-          The exception message is derived from the response error description
-          or result code.
+        :param bill_id: Unique bill identifier issued by the billing authority.
+        :param pay_id: Payment identifier associated with the bill.
+        :param lang: Response language code (e.g., ``"fa"``, ``"en"``).
+        :return: Bill inquiry response with bill and payment details.
+        :raises OmidPayException: If the inquiry result is not successful.
         """
         req = BillInquiryRequest(
             bill_id=bill_id,

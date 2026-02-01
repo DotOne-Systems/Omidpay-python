@@ -1,3 +1,5 @@
+"""Request payload models for OmidPay endpoints."""
+
 from decimal import Decimal
 from dataclasses import dataclass
 
@@ -7,7 +9,20 @@ from .enums import TransactionType
 
 @dataclass
 class GenerateTokenWithNoSignRequest(BaseModel):
-    "Request to generate a token without signing"
+    """Request to generate a token without signing.
+
+    :param trans_type: Transaction type.
+    :param reserve_num: Merchant reserve number for the transaction.
+    :param merchant_id: Merchant identifier assigned by OmidPay.
+    :param amount: Transaction amount.
+    :param redirect_url: Redirect URL after payment.
+    :param terminal_id: Optional terminal identifier.
+    :param product_id: Optional product identifier.
+    :param goods_reference_id: Optional goods reference ID.
+    :param merchant_goods_reference_id: Optional merchant goods reference ID.
+    :param mobile_no: Optional customer mobile number.
+    :param email: Optional customer email address.
+    """
 
     trans_type: TransactionType
     reserve_num: str
@@ -22,6 +37,10 @@ class GenerateTokenWithNoSignRequest(BaseModel):
     email: str | None = None
 
     def to_payload(self) -> dict[str, str]:
+        """Convert the request to the API payload shape.
+
+        :return: Dictionary payload expected by the OmidPay API.
+        """
         return {
             "TransType": self.trans_type.value,
             "ReserveNum": self.reserve_num,
@@ -39,12 +58,20 @@ class GenerateTokenWithNoSignRequest(BaseModel):
 
 @dataclass
 class VerifyMerchantTransRequest(BaseModel):
-    "Request to verify a merchant transaction"
+    """Request to verify a merchant transaction.
+
+    :param token: Token obtained from a previous payment request.
+    :param ref_num: Reference number returned by the payment gateway.
+    """
 
     token: str
     ref_num: str
 
     def to_payload(self) -> dict[str, str]:
+        """Convert the request to the API payload shape.
+
+        :return: Dictionary payload expected by the OmidPay API.
+        """
         return {
             "Token": self.token,
             "RefNum": self.ref_num,
@@ -53,12 +80,20 @@ class VerifyMerchantTransRequest(BaseModel):
 
 @dataclass
 class LoginRequest(BaseModel):
-    "Request to authenticate a merchant"
+    """Request to authenticate a merchant.
+
+    :param username: Merchant username.
+    :param password: Merchant password.
+    """
 
     username: str
     password: str
 
     def to_payload(self) -> dict[str, str]:
+        """Convert the request to the API payload shape.
+
+        :return: Dictionary payload expected by the OmidPay API.
+        """
         return {
             "UserName": self.username,
             "Password": self.password,
@@ -67,13 +102,22 @@ class LoginRequest(BaseModel):
 
 @dataclass
 class BillInquiryRequest(BaseModel):
-    "Request to inquire a bill"
+    """Request to inquire a bill.
+
+    :param bill_id: Unique bill identifier issued by the billing authority.
+    :param pay_id: Payment identifier associated with the bill.
+    :param lang: Response language code (e.g., ``"fa"``, ``"en"``).
+    """
 
     bill_id: str
     pay_id: str
     lang: str = "fa"
 
     def to_payload(self) -> dict[str, str]:
+        """Convert the request to the API payload shape.
+
+        :return: Dictionary payload expected by the OmidPay API.
+        """
         return {
             "BillId": self.bill_id,
             "PayId": self.pay_id,

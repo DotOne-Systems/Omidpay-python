@@ -1,3 +1,5 @@
+"""Response payload models for OmidPay endpoints."""
+
 from decimal import Decimal
 from datetime import datetime
 from dataclasses import dataclass
@@ -5,17 +7,32 @@ from dataclasses import dataclass
 
 @dataclass
 class BaseResponse:
+    """Shared response fields for OmidPay API results."""
+
     result: str
     error_desc: str | None = None
 
 
 @dataclass
 class TokenResponseNoSign(BaseResponse):
+    """Response for token generation requests.
+
+    :param result: Result code returned by the API.
+    :param error_desc: Optional error description from the API.
+    :param token: Generated token string.
+    :param expiration_date: Token expiration timestamp.
+    """
+
     token: str | None = None
     expiration_date: datetime | None = None
 
     @classmethod
     def from_dict(cls, data: dict) -> "TokenResponseNoSign":
+        """Create a TokenResponseNoSign from a raw API dictionary.
+
+        :param data: Raw response payload from the API.
+        :return: Parsed ``TokenResponseNoSign`` instance.
+        """
         expiration_date = data.get("ExpirationDate")
         parsed_date = None
         if expiration_date:
@@ -36,11 +53,24 @@ class TokenResponseNoSign(BaseResponse):
 
 @dataclass
 class VerifyMerchantTransResponse(BaseResponse):
+    """Response for merchant transaction verification.
+
+    :param result: Result code returned by the API.
+    :param error_desc: Optional error description from the API.
+    :param ref_num: Reference number returned by the gateway.
+    :param amount: Verified transaction amount.
+    """
+
     ref_num: str | None = None
     amount: Decimal | None = None
 
     @classmethod
     def from_dict(cls, data: dict) -> "VerifyMerchantTransResponse":
+        """Create a VerifyMerchantTransResponse from a raw API dictionary.
+
+        :param data: Raw response payload from the API.
+        :return: Parsed ``VerifyMerchantTransResponse`` instance.
+        """
         amount = data.get("Amount")
         parsed_amount = Decimal(amount) if amount else None
 
@@ -54,10 +84,22 @@ class VerifyMerchantTransResponse(BaseResponse):
 
 @dataclass
 class LoginResponse(BaseResponse):
+    """Response for authentication requests.
+
+    :param result: Result code returned by the API.
+    :param error_desc: Optional error description from the API.
+    :param session_id: Session ID returned after authentication.
+    """
+
     session_id: str | None = None
 
     @classmethod
     def from_dict(cls, data: dict) -> "LoginResponse":
+        """Create a LoginResponse from a raw API dictionary.
+
+        :param data: Raw response payload from the API.
+        :return: Parsed ``LoginResponse`` instance.
+        """
         return cls(
             result=data.get("Result", ""),
             error_desc=data.get("ErrorDesc"),
@@ -67,6 +109,18 @@ class LoginResponse(BaseResponse):
 
 @dataclass
 class BillInquiryResponse(BaseResponse):
+    """Response for bill inquiry requests.
+
+    :param result: Result code returned by the API.
+    :param error_desc: Optional error description from the API.
+    :param bill_id: Bill identifier returned by the API.
+    :param pay_id: Payment identifier returned by the API.
+    :param amount: Amount for the bill inquiry.
+    :param service_desc: Service description, if provided.
+    :param logo_service: Service logo identifier, if provided.
+    :param code_response: Provider response code, if provided.
+    """
+
     bill_id: str | None = None
     pay_id: str | None = None
     amount: int | None = None
@@ -76,6 +130,11 @@ class BillInquiryResponse(BaseResponse):
 
     @classmethod
     def from_dict(cls, data: dict) -> "BillInquiryResponse":
+        """Create a BillInquiryResponse from a raw API dictionary.
+
+        :param data: Raw response payload from the API.
+        :return: Parsed ``BillInquiryResponse`` instance.
+        """
         return cls(
             result=data.get("Result", ""),
             error_desc=data.get("ErrorDesc"),
