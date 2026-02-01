@@ -2,7 +2,7 @@
 
 from .base import BaseResource
 from omidpay.models import LoginRequest, LoginResponse
-from omidpay.exceptions import AuthenticationError
+from omidpay.exceptions import AuthenticationError, error_resolver
 
 
 class Auth(BaseResource):
@@ -29,11 +29,12 @@ class Auth(BaseResource):
         )
 
         payload = self._wrap(req.to_payload())
-        resp = self._http.post("/Login/", json=payload)
+        resp = self._http.post("/Login/", json_data=payload)
 
         result = LoginResponse.from_dict(resp)
-        if result.result != "ER_SUCCEED":
-            raise AuthenticationError(result.result)
+        if result.result != "erSucceed":
+            message = error_resolver(result.result)
+            raise AuthenticationError(message, response_code=result.result)
 
         self.config.session_id = result.session_id
         return result.session_id
@@ -63,11 +64,12 @@ class AsyncAuth(BaseResource):
         )
 
         payload = self._wrap(req.to_payload())
-        resp = await self._http.post("/Login/", json=payload)
+        resp = await self._http.post("/Login/", json_data=payload)
 
         result = LoginResponse.from_dict(resp)
-        if result.result != "ER_SUCCEED":
-            raise AuthenticationError(result.result)
+        if result.result != "erSucceed":
+            message = error_resolver(result.result)
+            raise AuthenticationError(message, response_code=result.result)
 
         self.config.session_id = result.session_id
         return result.session_id

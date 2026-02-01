@@ -35,8 +35,6 @@ class SyncHTTPClient(BaseHTTPClient):
             response = self.session.post(url, json=json_data, timeout=self.timeout, verify=self.verify_ssl)
         except requests.exceptions.ConnectTimeout as e:
             raise e
-        except requests.exceptions.ConnectionError as e:
-            raise e
 
         status_code = response.status_code
         try:

@@ -19,15 +19,7 @@ class BaseHTTPClient(ABC):
         self.verify_ssl = verify_ssl
 
     @abstractmethod
-    def post(self, path: str, *, json: dict[str, Any]) -> dict[str, Any]:
-        """Perform a POST request and return the parsed JSON payload.
-
-        :param path: Endpoint path relative to the base URL.
-        :param json: JSON payload to send to the API.
-        :return: Parsed JSON response payload.
-        """
-        ...
-
+    def post(self, path: str, *, json_data: dict[str, Any]) -> dict[str, Any]: ...
     @abstractmethod
     def close(self) -> None:
         """Release any network resources owned by the client."""
