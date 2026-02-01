@@ -38,6 +38,11 @@ dev = [
     "responses>=0.25.0", 
     "respx>=0.21.0",    
 ]
+docs = [
+    "sphinx>=7.2.0",
+    "sphinx-autodoc-typehints>=2.0.0",
+    "sphinx-conestack-theme>=0.3.0",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/omidpay"]
