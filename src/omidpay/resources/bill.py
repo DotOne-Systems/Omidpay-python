@@ -1,7 +1,7 @@
 """Bill inquiry resources for OmidPay."""
 
 from .base import BaseResource
-from omidpay.exceptions import OmidPayException
+from omidpay.exceptions import OmidPayException, error_resolver
 from omidpay.models import BillInquiryRequest, BillInquiryResponse
 
 
@@ -43,11 +43,12 @@ class Bill(BaseResource):
         )
 
         payload = self._wrap(req.to_payload())
-        resp = self._http.post("/BillInquiry/", json=payload)
+        resp = self._http.post("/BillInquiry/", json_data=payload)
 
         result = BillInquiryResponse.from_dict(resp)
-        if result.result != "ER_SUCCEED":
-            raise OmidPayException(result.error_desc or result.result)
+        if result.result != "erSucceed":
+            message = error_resolver(result.result)
+            raise OmidPayException(message, response_code=result.result)
 
         return result
 
@@ -90,10 +91,11 @@ class AsyncBill(BaseResource):
         )
 
         payload = self._wrap(req.to_payload())
-        resp = await self._http.post("/BillInquiry/", json=payload)
+        resp = await self._http.post("/BillInquiry/", json_data=payload)
 
         result = BillInquiryResponse.from_dict(resp)
-        if result.result != "ER_SUCCEED":
-            raise OmidPayException(result.error_desc or result.result)
+        if result.result != "erSucceed":
+            message = error_resolver(result.result, result.error_desc)
+            raise OmidPayException(message, response_code=result.result)
 
         return result

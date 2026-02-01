@@ -16,7 +16,7 @@ class TransactionType(str, Enum):
 class ResponseCode(str, Enum):
     """Common OmidPay response codes per official documentation."""
 
-    SUCCESS = "SUCCEED_ER"
+    SUCCESS = "erSucceed"
     INVALID_CREDENTIALS = "INVALID_USERNAME_PASSWORD"
     INVALID_TOKEN = "INVALID_TOKEN"
     INVALID_AMOUNT = "INVALID_AMOUNT"

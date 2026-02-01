@@ -3,7 +3,7 @@
 from datetime import datetime
 from omidpay import OmidPayConfig
 from omidpay.models.enums import ResponseCode
-from omidpay.exceptions import APIException
+from omidpay.exceptions import APIException, error_resolver
 
 
 class BaseResource:
@@ -40,9 +40,10 @@ class BaseResource:
         result = response.get("Result", "")
         success_codes = {ResponseCode.SUCCESS.value, "erSucceed"}
         if result not in success_codes:
-            error_desc = response.get("ErrorDesc", "")
+            error_desc = response.get("ErrorDesc") or response.get("Message")
+            resolved_message = error_resolver(result, error_desc)
             raise APIException(
-                f"API request failed: {result} - {error_desc}",
+                f"API request failed: {result} - {resolved_message}",
                 response_code=result,
             )
 
