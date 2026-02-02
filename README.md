@@ -42,8 +42,6 @@ omidpay-python/
             └── enums.py
 ```
 
-## v0.1.0
-
 - Initial release
 - Payment flow implementation (token generation, verification, reversal)
 - sync and async support
