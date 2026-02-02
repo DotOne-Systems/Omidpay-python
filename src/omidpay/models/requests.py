@@ -163,3 +163,18 @@ class SaveCardInfoRequest(BaseModel):
             "ExpDate": self.exp_date,
             "CardHolderName": self.card_holder_name or "",
         }
+
+
+@dataclass
+class DeleteCardInfoRequest(BaseModel):
+    """Request to delete a stored card.
+
+    :param card_holder_id: Identifier for the card holder.
+    :param card_pan: Card PAN to delete.
+    """
+
+    card_holder_id: str
+    card_pan: str
+
+    def to_payload(self) -> dict[str, str]:
+        return {"CardHolderId": self.card_holder_id, "CardPan": self.card_pan}

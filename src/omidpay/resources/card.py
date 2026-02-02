@@ -13,6 +13,7 @@ from omidpay.models import (
     GetCardInfoRequest,
     GetCardInfoResponse,
     SaveCardInfoRequest,
+    DeleteCardInfoRequest,
     SaveDeleteCardResponse,
 )
 from omidpay.models.enums import ResponseCode
@@ -61,6 +62,23 @@ class Card(BaseResource):
             result = SaveDeleteCardResponse.from_dict(resp)
         except Exception as exc:
             raise OmidPayException("Failed to parse save_card_info response") from exc
+            
+    def delete_card_info(
+        self,
+        card_holder_id: str,
+        card_pan: str,
+    ) -> SaveDeleteCardResponse:
+        if not card_holder_id or not card_pan:
+            raise ValidationError("card_holder_id and card_pan are required")
+
+        req = DeleteCardInfoRequest(card_holder_id=card_holder_id, card_pan=card_pan)
+        payload = self._wrap(req.to_payload())
+
+        resp = self._http.post("/deleteCardInfo/", json_data=payload)
+        try:
+            result = SaveDeleteCardResponse.from_dict(resp)
+        except Exception as exc:
+            raise OmidPayException("Failed to parse delete_card_info response") from exc
 
         if result.result != ResponseCode.SUCCESS.value:
             message = error_resolver(result.result) or result.error_desc
@@ -112,6 +130,23 @@ class AsyncCard(BaseResource):
             result = SaveDeleteCardResponse.from_dict(resp)
         except Exception as exc:
             raise OmidPayException("Failed to parse save_card_info response") from exc
+            
+    async def delete_card_info(
+        self,
+        card_holder_id: str,
+        card_pan: str,
+    ) -> SaveDeleteCardResponse:
+        if not card_holder_id or not card_pan:
+            raise ValidationError("card_holder_id and card_pan are required")
+
+        req = DeleteCardInfoRequest(card_holder_id=card_holder_id, card_pan=card_pan)
+        payload = self._wrap(req.to_payload())
+
+        resp = await self._http.post("/deleteCardInfo/", json_data=payload)
+        try:
+            result = SaveDeleteCardResponse.from_dict(resp)
+        except Exception as exc:
+            raise OmidPayException("Failed to parse delete_card_info response") from exc
 
         if result.result != ResponseCode.SUCCESS.value:
             message = error_resolver(result.result) or result.error_desc
