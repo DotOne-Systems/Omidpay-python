@@ -125,3 +125,28 @@ class BillInquiryResponse(BaseResponse):
             logo_service=data.get("LogoService"),
             code_response=data.get("CodeRespon"),
         )
+
+
+@dataclass
+class SaveDeleteCardResponse(BaseResponse):
+    """Response for saveCardInfo and deleteCardInfo endpoints.
+
+    :param result: Result code returned by the API.
+    :param error_desc: Optional error description.
+    :param result_code: Numeric result code from API (if provided).
+    """
+
+    result_code: int | None = None
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "SaveDeleteCardResponse":
+        result_code_val = data.get("ResultCode") or data.get("resultCode")
+        # convert to int when possible
+        parsed = None
+        if result_code_val is not None:
+            try:
+                parsed = int(result_code_val)
+            except (ValueError, TypeError):
+                parsed = None
+        return cls(result=data.get("Result", ""), error_desc=data.get("ErrorDesc"), result_code=parsed)
+    
