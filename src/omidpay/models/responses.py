@@ -28,11 +28,6 @@ class TokenResponseNoSign(BaseResponse):
 
     @classmethod
     def from_dict(cls, data: dict) -> "TokenResponseNoSign":
-        """Create a TokenResponseNoSign from a raw API dictionary.
-
-        :param data: Raw response payload from the API.
-        :return: Parsed ``TokenResponseNoSign`` instance.
-        """
         expiration_date = data.get("ExpirationDate")
         parsed_date = None
         if expiration_date:
@@ -66,11 +61,6 @@ class VerifyMerchantTransResponse(BaseResponse):
 
     @classmethod
     def from_dict(cls, data: dict) -> "VerifyMerchantTransResponse":
-        """Create a VerifyMerchantTransResponse from a raw API dictionary.
-
-        :param data: Raw response payload from the API.
-        :return: Parsed ``VerifyMerchantTransResponse`` instance.
-        """
         amount = data.get("Amount")
         parsed_amount = Decimal(amount) if amount else None
 
@@ -95,11 +85,6 @@ class LoginResponse(BaseResponse):
 
     @classmethod
     def from_dict(cls, data: dict) -> "LoginResponse":
-        """Create a LoginResponse from a raw API dictionary.
-
-        :param data: Raw response payload from the API.
-        :return: Parsed ``LoginResponse`` instance.
-        """
         return cls(
             result=data.get("Result", ""),
             error_desc=data.get("ErrorDesc"),
@@ -130,11 +115,6 @@ class BillInquiryResponse(BaseResponse):
 
     @classmethod
     def from_dict(cls, data: dict) -> "BillInquiryResponse":
-        """Create a BillInquiryResponse from a raw API dictionary.
-
-        :param data: Raw response payload from the API.
-        :return: Parsed ``BillInquiryResponse`` instance.
-        """
         return cls(
             result=data.get("Result", ""),
             error_desc=data.get("ErrorDesc"),

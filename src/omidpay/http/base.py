@@ -5,7 +5,7 @@ from typing import Any
 
 
 class BaseHTTPClient(ABC):
-    """Abstract base class for OmidPay HTTP clients."""
+    "Abstract base class for OmidPay HTTP clients"
 
     def __init__(self, base_url: str, timeout: int, verify_ssl: bool = True) -> None:
         """Initialize the HTTP client with shared settings.
@@ -22,5 +22,5 @@ class BaseHTTPClient(ABC):
     def post(self, path: str, *, json_data: dict[str, Any]) -> dict[str, Any]: ...
     @abstractmethod
     def close(self) -> None:
-        """Release any network resources owned by the client."""
+        "Release any network resources owned by the client"
         ...
