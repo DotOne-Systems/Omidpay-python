@@ -123,3 +123,17 @@ class BillInquiryRequest(BaseModel):
             "PayId": self.pay_id,
             "Lang": self.lang,
         }
+
+
+@dataclass
+class GetCardInfoRequest(BaseModel):
+    """Request to get stored card information for a given UserId.
+
+    :param user_id: The user identifier whose cards should be returned.
+    """
+
+    user_id: str
+
+    def to_payload(self) -> dict[str, str]:
+        return {"UserId": self.user_id}
+

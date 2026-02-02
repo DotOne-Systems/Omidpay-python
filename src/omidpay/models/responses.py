@@ -125,3 +125,39 @@ class BillInquiryResponse(BaseResponse):
             logo_service=data.get("LogoService"),
             code_response=data.get("CodeRespon"),
         )
+
+
+@dataclass
+class CardInfo:
+    """Single stored card information."""
+
+    card_holder_id: str | None = None
+    card_number: str | None = None
+    exp_date: str | None = None
+    card_holder_name: str | None = None
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "CardInfo":
+        # Accept both camelCase and lowercase keys depending on API.
+        return cls(
+            card_holder_id=data.get("cardHolderId") or data.get("CardHolderId") or data.get("cardholderid"),
+            card_number=data.get("cardNumber") or data.get("CardNumber") or data.get("cardpan"),
+            exp_date=data.get("expDate") or data.get("ExpDate"),
+            card_holder_name=data.get("cardHolderName") or data.get("CardHolderName"),
+        )
+
+
+@dataclass
+class GetCardInfoResponse(BaseResponse):
+    """Response for getCardInfo endpoint containing a list of cards."""
+
+    card_info: list[CardInfo] | None = None
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "GetCardInfoResponse":
+        # Some APIs return 'Result' while others use 'result'. Normalize.
+        result_code = data.get("Result") or data.get("result") or ""
+        error_desc = data.get("ErrorDesc") or data.get("errorDesc")
+        raw_cards = data.get("CardInfo") or data.get("cardInfo") or []
+        cards = [CardInfo.from_dict(c) for c in raw_cards] if isinstance(raw_cards, list) else []
+        return cls(result=result_code, error_desc=error_desc, card_info=cards)
