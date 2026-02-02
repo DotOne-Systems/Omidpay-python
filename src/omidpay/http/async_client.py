@@ -12,7 +12,7 @@ class AsyncHTTPClient(BaseHTTPClient):
     """Asynchronous HTTP client."""
 
     def __init__(self, base_url, timeout, verify_ssl=True) -> None:
-        """Create an httpx-based async HTTP client.
+        """Create an async HTTP client.
 
         :param base_url: Base URL for OmidPay REST services.
         :param timeout: Request timeout in seconds.
@@ -67,5 +67,4 @@ class AsyncHTTPClient(BaseHTTPClient):
         return payload
 
     async def close(self) -> None:
-        """Close the underlying httpx async client."""
         await self.client.aclose()

@@ -4,7 +4,7 @@ Python client for the OmidPay payment gateway with both synchronous and asynchro
 
 ## Base URL
 
-http://ref.omidpayment.ir/ref-payment/RestServices/mts/
+https://ref.omidpayment.ir/ref-payment/RestServices/mts/
 
 ## Project Directory
 
@@ -46,5 +46,4 @@ omidpay-python/
 
 - Initial release
 - Payment flow implementation (token generation, verification, reversal)
-- Transaction reporting
 - sync and async support

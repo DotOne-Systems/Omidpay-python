@@ -7,8 +7,6 @@ from dataclasses import dataclass
 class OmidPayConfig:
     """Configuration for OmidPay API clients.
 
-    Stores merchant credentials and client runtime options.
-
     :param username: Merchant username.
     :param password: Merchant password.
     :param merchant_id: Merchant identifier assigned by OmidPay.
