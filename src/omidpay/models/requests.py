@@ -111,15 +111,17 @@ class BillInquiryRequest(BaseModel):
 
     bill_id: str
     pay_id: str
-    lang: str = "fa"
+    lang: str | None = None
 
     def to_payload(self) -> dict[str, str]:
         """Convert the request to the API payload shape.
 
         :return: Dictionary payload expected by the OmidPay API.
         """
-        return {
+        payload: dict[str, str] = {
             "BillId": self.bill_id,
             "PayId": self.pay_id,
-            "Lang": self.lang,
         }
+        if self.lang:
+            payload["Lang"] = self.lang
+        return payload

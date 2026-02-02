@@ -137,10 +137,13 @@ ERROR_MESSAGES: dict[str, str] = {
           "erScm_TransAmountNotEqualWithSrvcAmnt": "مبلغ تراکنش با مبلغ سرویس فروش وچر متفاوت هست"
       }
 
-def error_resolver(error: str | None) -> str | None:
+
+def error_resolver(error: str | None, error_desc: str | None = None) -> str | None:
     if not error:
-        return
+        return error_desc
     if error in ERROR_MESSAGES:
         return ERROR_MESSAGES[error]
+    if error_desc:
+        return error_desc
     return f"خطای با شناسه {error} داده است."
     
