@@ -161,3 +161,24 @@ class GetCardInfoResponse(BaseResponse):
         raw_cards = data.get("CardInfo") or data.get("cardInfo") or []
         cards = [CardInfo.from_dict(c) for c in raw_cards] if isinstance(raw_cards, list) else []
         return cls(result=result_code, error_desc=error_desc, card_info=cards)
+class SaveDeleteCardResponse(BaseResponse):
+    """Response for saveCardInfo and deleteCardInfo endpoints.
+
+    :param result: Result code returned by the API.
+    :param error_desc: Optional error description.
+    :param result_code: Numeric result code from API (if provided).
+    """
+
+    result_code: int | None = None
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "SaveDeleteCardResponse":
+        result_code_val = data.get("ResultCode") or data.get("resultCode")
+        # convert to int when possible
+        parsed = None
+        if result_code_val is not None:
+            try:
+                parsed = int(result_code_val)
+            except (ValueError, TypeError):
+                parsed = None
+        return cls(result=data.get("Result", ""), error_desc=data.get("ErrorDesc"), result_code=parsed)

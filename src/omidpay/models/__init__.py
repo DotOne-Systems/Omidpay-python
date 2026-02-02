@@ -9,6 +9,7 @@ from .responses import (
     BillInquiryResponse,
     GetCardInfoResponse,
     CardInfo,
+    SaveDeleteCardResponse,
 )
 from .requests import (
     GenerateTokenWithNoSignRequest,
@@ -16,6 +17,7 @@ from .requests import (
     LoginRequest,
     BillInquiryRequest,
     GetCardInfoRequest,
+    SaveCardInfoRequest,
 )
 
 
@@ -34,4 +36,6 @@ __all__ = [
     "BillInquiryResponse",
     "GetCardInfoResponse",
     "CardInfo",
+    "SaveCardInfoRequest",
+    "SaveDeleteCardResponse",
 ]

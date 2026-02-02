@@ -139,3 +139,27 @@ class GetCardInfoRequest(BaseModel):
     def to_payload(self) -> dict[str, str]:
         return {"UserId": self.user_id}
 
+
+
+@dataclass
+class SaveCardInfoRequest(BaseModel):
+    """Request to save a card for a card holder.
+
+    :param card_holder_id: Identifier for the card holder.
+    :param card_pan: Card PAN (number).
+    :param exp_date: Expiration date string.
+    :param card_holder_name: Optional card holder name.
+    """
+
+    card_holder_id: str
+    card_pan: str
+    exp_date: str
+    card_holder_name: str | None = None
+
+    def to_payload(self) -> dict[str, str | None]:
+        return {
+            "CardHolderId": self.card_holder_id,
+            "CardPan": self.card_pan,
+            "ExpDate": self.exp_date,
+            "CardHolderName": self.card_holder_name or "",
+        }

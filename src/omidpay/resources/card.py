@@ -12,7 +12,8 @@ from omidpay.exceptions import (
 from omidpay.models import (
     GetCardInfoRequest,
     GetCardInfoResponse,
-
+    SaveCardInfoRequest,
+    SaveDeleteCardResponse,
 )
 from omidpay.models.enums import ResponseCode
 
@@ -36,6 +37,30 @@ class Card(BaseResource):
             result = GetCardInfoResponse.from_dict(resp)
         except Exception as exc:
             raise OmidPayException("Failed to parse get_card_info response") from exc
+            
+    def save_card_info(
+        self,
+        card_holder_id: str,
+        card_pan: str,
+        exp_date: str,
+        card_holder_name: str | None = None,
+    ) -> SaveDeleteCardResponse:
+        if not card_holder_id or not card_pan or not exp_date:
+            raise ValidationError("card_holder_id, card_pan and exp_date are required")
+
+        req = SaveCardInfoRequest(
+            card_holder_id=card_holder_id,
+            card_pan=card_pan,
+            exp_date=exp_date,
+            card_holder_name=card_holder_name,
+        )
+        payload = self._wrap(req.to_payload())
+
+        resp = self._http.post("/saveCardInfo/", json_data=payload)
+        try:
+            result = SaveDeleteCardResponse.from_dict(resp)
+        except Exception as exc:
+            raise OmidPayException("Failed to parse save_card_info response") from exc
 
         if result.result != ResponseCode.SUCCESS.value:
             message = error_resolver(result.result) or result.error_desc
@@ -63,6 +88,30 @@ class AsyncCard(BaseResource):
             result = GetCardInfoResponse.from_dict(resp)
         except Exception as exc:
             raise OmidPayException("Failed to parse get_card_info response") from exc
+            
+    async def save_card_info(
+        self,
+        card_holder_id: str,
+        card_pan: str,
+        exp_date: str,
+        card_holder_name: str | None = None,
+    ) -> SaveDeleteCardResponse:
+        if not card_holder_id or not card_pan or not exp_date:
+            raise ValidationError("card_holder_id, card_pan and exp_date are required")
+
+        req = SaveCardInfoRequest(
+            card_holder_id=card_holder_id,
+            card_pan=card_pan,
+            exp_date=exp_date,
+            card_holder_name=card_holder_name,
+        )
+        payload = self._wrap(req.to_payload())
+
+        resp = await self._http.post("/saveCardInfo/", json_data=payload)
+        try:
+            result = SaveDeleteCardResponse.from_dict(resp)
+        except Exception as exc:
+            raise OmidPayException("Failed to parse save_card_info response") from exc
 
         if result.result != ResponseCode.SUCCESS.value:
             message = error_resolver(result.result) or result.error_desc
