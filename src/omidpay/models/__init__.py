@@ -7,12 +7,15 @@ from .responses import (
     VerifyMerchantTransResponse,
     LoginResponse,
     BillInquiryResponse,
+    GetCardInfoResponse,
+    CardInfo,
 )
 from .requests import (
     GenerateTokenWithNoSignRequest,
     VerifyMerchantTransRequest,
     LoginRequest,
     BillInquiryRequest,
+    GetCardInfoRequest,
 )
 
 
@@ -24,8 +27,11 @@ __all__ = [
     "VerifyMerchantTransRequest",
     "LoginRequest",
     "BillInquiryRequest",
+    "GetCardInfoRequest",
     "TokenResponseNoSign",
     "VerifyMerchantTransResponse",
     "LoginResponse",
     "BillInquiryResponse",
+    "GetCardInfoResponse",
+    "CardInfo",
 ]
