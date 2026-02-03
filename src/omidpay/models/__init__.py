@@ -18,6 +18,7 @@ from .requests import (
     BillInquiryRequest,
     GetCardInfoRequest,
     SaveCardInfoRequest,
+    DeleteCardInfoRequest,
 )
 
 
@@ -38,4 +39,6 @@ __all__ = [
     "CardInfo",
     "SaveCardInfoRequest",
     "SaveDeleteCardResponse",
+    "SaveDeleteCardResponse",
+    "DeleteCardInfoRequest",
 ]
