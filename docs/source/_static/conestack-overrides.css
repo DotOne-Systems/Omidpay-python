@@ -1,0 +1,11 @@
+/* Hide the Conestack theme logo/brand area in header and sidebars. */
+.navbar-brand,
+.navbar-brand img,
+.sidebar-logo,
+.sidebar-brand,
+#sidebar-logo,
+#logo,
+.header-logo,
+.brand-logo {
+  display: none !important;
+}
